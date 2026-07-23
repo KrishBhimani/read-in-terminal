@@ -12,6 +12,7 @@ type Props = {
   position?: { x: number; y: number };
   z?: number;
   width?: number | string;
+  className?: string;
   onFocus?: () => void;
   onMove?: (x: number, y: number) => void;
   children: React.ReactNode;
@@ -26,6 +27,7 @@ export default function TerminalWindow({
   position,
   z,
   width,
+  className,
   onFocus,
   onMove,
   children,
@@ -58,7 +60,7 @@ export default function TerminalWindow({
 
   return (
     <div
-      className={`${styles.window} ${floating ? `${styles.floating} ${styles.draggable}` : ""}`}
+      className={`${styles.window} ${floating ? `${styles.floating} ${styles.draggable}` : ""} ${className ?? ""}`}
       style={{
         left: floating ? position?.x : undefined,
         top: floating ? position?.y : undefined,

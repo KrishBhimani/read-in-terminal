@@ -1,8 +1,8 @@
 .window {
   background: var(--frame);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  color: var(--text-dim);
+  border-radius: 10px;
+  box-shadow: 0 8px 40px #00000080, 0 0 0 1px var(--ring);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -16,9 +16,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 8px 16px;
   background: var(--frame-header);
-  border-bottom: 1px solid var(--border);
   user-select: none;
   touch-action: none;
 }
@@ -26,18 +25,19 @@
 .draggable .header { cursor: grab; }
 .draggable .header:active { cursor: grabbing; }
 
-.lights { display: flex; gap: 7px; }
+.lights { display: flex; align-items: center; gap: 8px; }
 
 .light {
   width: 12px;
   height: 12px;
   border-radius: 50%;
   padding: 0;
+  border: none;
   cursor: default;
 }
-.red { background: var(--red); }
-.yellow { background: var(--yellow); }
-.green { background: var(--green); }
+.red { background: var(--dot-red); }
+.yellow { background: var(--dot-yellow); }
+.green { background: var(--dot-green); }
 .red.clickable { cursor: pointer; }
 
 @keyframes wiggle {
@@ -46,6 +46,6 @@
 }
 .wiggling { animation: wiggle 0.15s 2; }
 
-.title { color: var(--text-dim); font-size: 0.87em; margin-left: 6px; }
-.headerRight { margin-left: auto; display: flex; gap: 10px; }
+.title { color: var(--hint); font-size: 12px; margin-left: 12px; flex: 1; }
+.headerRight { margin-left: auto; display: flex; gap: 0; }
 .body { flex: 1; min-height: 0; display: flex; flex-direction: column; }

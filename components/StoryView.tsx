@@ -14,6 +14,15 @@ type Props = {
   footer?: React.ReactNode;
 };
 
+function AuthorLine({ speaker, role }: { speaker: string; role?: string }) {
+  return (
+    <p className={styles.quoteHead}>
+      <span className={styles.bullet}>●</span> <span className={styles.speaker}>{speaker}</span>
+      {role && <span className={styles.role}> — {role}</span>}
+    </p>
+  );
+}
+
 function Committed({ e, result, onReopen }: {
   e: StoryEvent;
   result?: "opened" | "skipped";
@@ -22,12 +31,8 @@ function Committed({ e, result, onReopen }: {
   switch (e.type) {
     case "quote":
       return (
-        <div>
-          <div className={styles.quoteHead}>
-            <span className={styles.bullet}>●</span>
-            <span className={styles.speaker}>{e.speaker}</span>
-            {e.role && <span className={styles.role}>— {e.role}</span>}
-          </div>
+        <div className={styles.quoteBlock}>
+          <AuthorLine speaker={e.speaker} role={e.role} />
           {e.paragraphs.map((p, i) => (
             <p key={i} className={styles.para}>{p}</p>
           ))}
@@ -48,10 +53,10 @@ function Committed({ e, result, onReopen }: {
 
 function OpenLine({ spec, onReopen }: { spec: WindowSpec; onReopen: (s: WindowSpec) => void }) {
   return (
-    <div className={styles.openLine}>
-      <span className={styles.openDot}>●</span>
-      <span>Open({spec.title})</span>
-      <span>—</span>
+    <p className={styles.openLine}>
+      <span className={styles.openDot}>●</span>{" "}
+      <span className={styles.openTarget}>Open({spec.title})</span>{" "}
+      <span className={styles.openSep}>—</span>{" "}
       <button
         className={styles.openLink}
         onClick={(e) => {
@@ -61,7 +66,7 @@ function OpenLine({ spec, onReopen }: { spec: WindowSpec; onReopen: (s: WindowSp
       >
         Open ↗
       </button>
-    </div>
+    </p>
   );
 }
 
@@ -78,17 +83,16 @@ function InFlight({ player }: { player: StoryPlayerApi }) {
       <div className={styles.choice}>
         <p className={styles.choicePrompt}>{e.prompt}</p>
         {["1. Yes, show me", "2. Skip"].map((label, i) => (
-          <div
+          <button
             key={i}
-            className={`${styles.option} ${state.choiceSelection === i ? "" : styles.optionInactive}`}
+            className={`${styles.option} ${state.choiceSelection === i ? styles.optionSelected : ""}`}
             onClick={(ev) => {
               ev.stopPropagation();
               player.choiceSelect(i as 0 | 1);
             }}
           >
-            <span className={styles.marker}>{state.choiceSelection === i ? "❯" : ""}</span>
-            <span>{label}</span>
-          </div>
+            <span className={styles.marker}>{state.choiceSelection === i ? "❯" : " "}</span> {label}
+          </button>
         ))}
         <p className={styles.choiceHint}>1/2 or Enter to select · ↑/↓ to navigate · Esc to skip</p>
       </div>
@@ -104,12 +108,8 @@ function InFlight({ player }: { player: StoryPlayerApi }) {
     if (e.type === "narration")
       return <p className={`${styles.para} ${styles.narration}`}>{visible[0]}</p>;
     return (
-      <div>
-        <div className={styles.quoteHead}>
-          <span className={styles.bullet}>●</span>
-          <span className={styles.speaker}>{e.speaker}</span>
-          {e.role && <span className={styles.role}>— {e.role}</span>}
-        </div>
+      <div className={styles.quoteBlock}>
+        <AuthorLine speaker={e.speaker} role={e.role} />
         {visible.map((p, i) => (
           <p key={i} className={styles.para}>{p}</p>
         ))}

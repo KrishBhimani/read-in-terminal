@@ -1,3 +1,11 @@
+/* Reference geometry: 800px window, 4:3 aspect, capped at 85vh. */
+.mainWindow {
+  width: min(800px, calc(100vw - 32px));
+  aspect-ratio: 4 / 3;
+  max-height: 85vh;
+  flex: none;
+}
+
 .main {
   display: flex;
   flex-direction: column;
@@ -8,59 +16,86 @@
 
 .identity {
   display: flex;
-  gap: 18px;
-  align-items: center;
-  padding: 22px 28px 18px;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px 0;
+  flex-shrink: 0;
 }
-.name { font-weight: 700; }
-.sub { color: var(--handle); font-size: 0.93em; }
-.years { color: var(--hint); font-size: 0.93em; }
+.identityInfo { display: flex; flex-direction: column; font-size: 12px; line-height: 16px; }
+.name { color: var(--text-dim); font-weight: 700; }
+.sub { color: var(--hint); }
+.years { color: var(--hint); }
+
+.headerDivider {
+  height: 1px;
+  background: var(--border);
+  margin: 13px 20px 0;
+  flex-shrink: 0;
+}
 
 .tabs {
   display: flex;
-  gap: 18px;
   align-items: center;
-  padding: 12px 28px;
-  border-top: 1px solid var(--border);
+  gap: 6px;
+  padding: 8px 20px;
   overflow-x: auto;
   white-space: nowrap;
   scrollbar-width: none;
+  flex-shrink: 0;
 }
-.tabsLabel { color: var(--text); font-weight: 700; }
-.tab { color: var(--hint); padding: 2px 8px; }
-.tab:hover { color: var(--text-dim); }
-.tabActive { background: var(--sel-bg); color: var(--sel-fg); border-radius: 3px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabsLabel {
+  color: var(--handle);
+  font-weight: 600;
+  font-size: 12px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.tab {
+  color: var(--hint);
+  padding: 1px 6px;
+  font-size: 12px;
+  line-height: 18px;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.tab:hover:not(.tabActive) { color: var(--text); }
+.tabActive { background: var(--sel-bg); color: var(--sel-fg); font-weight: 600; }
 
 .storyArea {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 20px 32px;
   overflow: hidden;
 }
 
-.commandArea { border-top: 1px solid var(--border); padding: 14px 28px; }
-.prompt { color: var(--hint); }
-.promptMark { color: var(--handle); margin-right: 10px; }
+.commandArea { padding: 6px 20px; flex-shrink: 0; }
 
 .statusBar {
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid var(--border);
-  padding: 12px 28px;
+  padding: 4px 20px 8px;
   color: var(--hint);
-  font-size: 0.93em;
+  font-size: 12px;
+  flex-shrink: 0;
 }
 
-.modeToggle { display: flex; gap: 8px; font-size: 0.87em; }
+.modeToggle { display: flex; gap: 0; font-size: 12px; align-items: center; }
 .modeActive {
   background: var(--sel-bg);
   color: var(--sel-fg);
-  padding: 2px 8px;
-  border-radius: 3px;
+  padding: 2px 10px;
+  font-weight: 600;
+  line-height: 16px;
+  border-radius: 4px 0 0 4px;
 }
-.modeInactive { color: var(--hint); padding: 2px 4px; }
+.modeInactive {
+  color: var(--hint);
+  padding: 2px 10px;
+  line-height: 16px;
+  border-radius: 0 4px 4px 0;
+}
 
 .consoleLines {
   margin-top: 14px;

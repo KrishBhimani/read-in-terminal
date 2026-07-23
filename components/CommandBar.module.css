@@ -1,36 +1,50 @@
 .wrap { position: relative; }
 
-.inputRow { display: flex; gap: 10px; align-items: center; }
-.mark { color: var(--handle); }
+.inputRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.mark { color: var(--text-dim); flex-shrink: 0; font-size: 12px; }
 .input {
   flex: 1;
   background: none;
   border: none;
   outline: none;
-  color: var(--text);
+  color: var(--text-dim);
+  caret-color: var(--text-dim);
   font: inherit;
+  font-size: 12px;
+  line-height: 18px;
 }
 .input::placeholder { color: var(--hint); }
 
 .popup {
   position: absolute;
-  bottom: calc(100% + 10px);
-  left: -28px;
-  right: -28px;
+  bottom: 100%;
+  left: -20px;
+  right: -20px;
   background: var(--frame);
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 8px 0;
+  padding: 4px 0;
+  font-size: 12px;
+  line-height: 20px;
   max-height: 320px;
   overflow-y: auto;
+  z-index: 10;
 }
 .row {
   display: flex;
-  gap: 24px;
-  padding: 6px 28px;
+  gap: 16px;
+  padding: 2px 12px;
   width: 100%;
   text-align: left;
+  color: var(--hint);
+  cursor: pointer;
 }
-.rowActive { background: var(--frame-header); }
-.rowName { color: var(--handle); min-width: 140px; }
+.rowName { color: var(--text-dim); min-width: 120px; }
+.rowActive .rowName, .rowActive .rowDesc { color: var(--handle); }
 .rowDesc { color: var(--hint); }

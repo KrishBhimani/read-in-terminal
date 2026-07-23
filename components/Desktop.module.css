@@ -1,9 +1,9 @@
 .desktop {
   height: 100vh;
-  padding: clamp(24px, 7vh, 80px) clamp(16px, 4vw, 64px);
+  padding: 16px;
   display: flex;
   justify-content: center;
-  align-items: stretch;
+  align-items: center;
   position: relative;
   overflow: hidden;
 }

@@ -1,35 +1,80 @@
 .story {
   display: flex;
   flex-direction: column;
-  gap: 16px;
   cursor: default;
   overflow-y: auto;
   height: 100%;
   outline: none;
+  padding: 16px 28px 24px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text);
+  overscroll-behavior: contain;
   /* The original hides the story scrollbar entirely — scrolling still works. */
   scrollbar-width: none;
 }
 .story::-webkit-scrollbar { display: none; }
 
-.quoteHead { display: flex; gap: 8px; align-items: baseline; }
+.quoteBlock { margin: 0 0 6px; }
+
+/* Hanging indent, exactly like the reference's authorLine. */
+.quoteHead {
+  text-indent: -18px;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 18px;
+}
 .bullet { color: var(--text); }
 .speaker { color: var(--handle); font-weight: 700; }
-.role { color: var(--accent); }
-.para { padding-left: 22px; color: var(--text); white-space: pre-wrap; margin: 2px 0 10px; }
-.para:last-child { margin-bottom: 0; }
-.narration { color: var(--text-dim); }
+.role { color: var(--accent); font-weight: 700; }
 
-.divider { border: none; border-top: 1px solid var(--handle); opacity: 0.5; margin: 10px 0; }
+.para {
+  color: var(--text);
+  white-space: pre-wrap;
+  max-width: 900px;
+  margin: 3px 0 10px;
+  padding-left: 18px;
+  line-height: 20px;
+}
+.narration { color: var(--text); }
 
-.openLine { display: flex; gap: 8px; align-items: baseline; }
+.divider {
+  border: none;
+  border-top: 1px solid var(--handle);
+  opacity: 0.6;
+  margin: 10px 0 14px;
+}
+
+.openLine { margin: 10px 0 14px; }
 .openDot { color: var(--green); }
-.openLink { color: var(--handle); text-decoration: underline; }
+.openTarget { color: var(--text); font-weight: 600; }
+.openSep { color: var(--hint); }
+.openLink {
+  color: var(--handle);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
-.choice { margin-top: 6px; }
-.choicePrompt { color: var(--text); font-weight: 700; }
-.option { display: flex; gap: 8px; color: var(--handle); padding-left: 6px; cursor: pointer; }
-.optionInactive { color: var(--text-dim); }
-.marker { width: 14px; color: var(--handle); }
-.choiceHint { color: var(--hint); font-size: 0.87em; margin-top: 4px; }
+.choice { margin: 10px 0 14px; }
+.choicePrompt { color: var(--text); font-weight: 700; padding: 2px 0 2px 4px; }
+.option {
+  display: block;
+  text-align: left;
+  white-space: pre-wrap;
+  color: var(--hint);
+  padding: 0 0 0 4px;
+  cursor: pointer;
+}
+.optionSelected { color: var(--handle); }
+.marker { color: var(--handle); }
+.choiceHint { color: var(--hint); font-size: 11px; padding: 3px 0 1px 4px; }
 
-.nextChapter { color: var(--handle); text-decoration: underline; margin-top: 8px; align-self: flex-start; }
+.nextChapter {
+  color: var(--handle);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  align-self: flex-start;
+  font-size: 12px;
+}

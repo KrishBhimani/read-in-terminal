@@ -1,38 +1,44 @@
+/* Palette and metrics copied from the reference terminal
+   (anthropic.com/features/making-of-claude-code CSS). */
 :root,
 :root[data-theme="dark"] {
-  --bg: #101012;
-  --frame: #1d1d20;
-  --frame-header: #27272b;
-  --border: #2c2c31;
-  --text: #e3e1dc;
-  --text-dim: #b3b1ac;
-  --accent: #d97757;
-  --handle: #a5a2f0;
-  --hint: #85858c;
-  --sel-bg: #a5a2f0;
-  --sel-fg: #1a1a1e;
-  --green: #4cb782;
-  --red: #f45b5b;
-  --yellow: #f2b544;
+  --bg: #141413;
+  --frame: #1a1918;
+  --frame-header: #252321;
+  --border: #ffffff26;
+  --ring: #ffffff0f;
+  --text: #e8e6de;
+  --text-dim: #d1cfc5;
+  --accent: #d77757;
+  --handle: #b1b9f9;
+  --hint: #999999;
+  --sel-bg: #b1b9f9;
+  --sel-fg: #1a1918;
+  --green: #4eba65;
+  --dot-red: #ff5f56;
+  --dot-yellow: #ffbd2e;
+  --dot-green: #27ca40;
   --scrollbar: #4a4a52;
   --scrollbar-hover: #5c5c66;
 }
 
 :root[data-theme="light"] {
-  --bg: #e8e5e0;
-  --frame: #faf9f7;
-  --frame-header: #eceae6;
-  --border: #d6d3cd;
-  --text: #2a2a2e;
-  --text-dim: #55555c;
-  --accent: #c65f3d;
-  --handle: #5b57c7;
-  --hint: #8d8d94;
-  --sel-bg: #5b57c7;
-  --sel-fg: #faf9f7;
-  --green: #2f9e64;
-  --red: #e04848;
-  --yellow: #d99a2b;
+  --bg: #faf9f5;
+  --frame: #faf9f5;
+  --frame-header: #f0eee6;
+  --border: #0000001f;
+  --ring: #0000000f;
+  --text: #1a1a18;
+  --text-dim: #1a1a18;
+  --accent: #c0582e;
+  --handle: #6b5ce7;
+  --hint: #73726c;
+  --sel-bg: #6b5ce7;
+  --sel-fg: #faf9f5;
+  --green: #2a7d3f;
+  --dot-red: #ff5f56;
+  --dot-yellow: #ffbd2e;
+  --dot-green: #27ca40;
   --scrollbar: #c2bfb9;
   --scrollbar-hover: #aeaba4;
 }
@@ -43,17 +49,15 @@ html, body {
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  /* Proportional type: the reference's font is ~0.94% of viewport width,
-     so the page keeps identical proportions at any zoom/DPI scale. */
-  font-size: clamp(12px, 0.94vw, 19px);
-  line-height: 1.7;
+  font-family: var(--font-mono), "SF Mono", Menlo, Monaco, monospace;
+  font-size: 12px;
+  line-height: 18px;
 }
 
 /* The page itself never scrolls — only the story area inside the terminal does. */
 body { overflow: hidden; }
 
-/* Claude-style scrollbars: thin, rounded, transparent track. */
+/* Thin scrollbars for surfaces that do show one (the story area hides its own). */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar) transparent;

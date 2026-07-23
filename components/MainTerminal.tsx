@@ -96,17 +96,19 @@ export default function MainTerminal() {
     <TerminalWindow
       headerRight={modeToggle}
       onRedClick={() => print([closeMainRefusal])}
-      width="min(calc(100vw - 48px), clamp(680px, 62.5vw, 1280px))"
+      className={styles.mainWindow}
     >
       <div className={styles.main}>
         <div className={styles.identity}>
-          <PixelSprite size={10} />
-          <div>
+          <PixelSprite size={8} />
+          <div className={styles.identityInfo}>
             <div className={styles.name}>{identity.name}</div>
             <div className={styles.sub}>{identity.tagline}</div>
             <div className={styles.years}>{identity.years}</div>
           </div>
         </div>
+
+        <div className={styles.headerDivider} />
 
         <div className={styles.tabs}>
           <span className={styles.tabsLabel}>Chapter:</span>
