@@ -1,0 +1,47 @@
+:root,
+:root[data-theme="dark"] {
+  --bg: #0e0e10;
+  --frame: #1a1a1c;
+  --frame-header: #232326;
+  --border: #2e2e33;
+  --text: #e8e6e3;
+  --text-dim: #b8b6b2;
+  --accent: #d97757;
+  --handle: #a5a2f0;
+  --hint: #7a7a80;
+  --sel-bg: #a5a2f0;
+  --sel-fg: #17171a;
+  --green: #4cb782;
+  --red: #f45b5b;
+  --yellow: #f2b544;
+}
+
+:root[data-theme="light"] {
+  --bg: #e8e5e0;
+  --frame: #faf9f7;
+  --frame-header: #eceae6;
+  --border: #d6d3cd;
+  --text: #2a2a2e;
+  --text-dim: #55555c;
+  --accent: #c65f3d;
+  --handle: #5b57c7;
+  --hint: #8d8d94;
+  --sel-bg: #5b57c7;
+  --sel-fg: #faf9f7;
+  --green: #2f9e64;
+  --red: #e04848;
+  --yellow: #d99a2b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+a { color: var(--handle); }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
