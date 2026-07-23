@@ -100,7 +100,7 @@ export default function MainTerminal() {
     >
       <div className={styles.main}>
         <div className={styles.identity}>
-          <PixelSprite size={8} />
+          <PixelSprite />
           <div className={styles.identityInfo}>
             <div className={styles.name}>{identity.name}</div>
             <div className={styles.sub}>{identity.tagline}</div>
