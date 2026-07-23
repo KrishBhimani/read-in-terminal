@@ -44,11 +44,6 @@ export function makeCommands(ctx: CommandContext): Command[] {
       run: () => ctx.setTheme("toggle"),
     },
     {
-      name: "motion",
-      description: "Toggle typing animations",
-      run: () => ctx.setMotion("toggle"),
-    },
-    {
       name: "reset",
       description: "Reset terminal to defaults",
       run: () => ctx.reset(),

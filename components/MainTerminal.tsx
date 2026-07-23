@@ -16,19 +16,25 @@ import { wittyPool, articleRefusal, closeMainRefusal, unknownCommand } from "@/c
 import { loadSettings, saveTheme, saveMotion } from "@/lib/settings";
 import styles from "./MainTerminal.module.css";
 
+/** One command invocation: the echoed input plus its output lines. */
+type ConsoleEntry = { input: string; lines: string[] };
+
 export default function MainTerminal() {
   const [chapterIndex, setChapterIndex] = useState(0);
   const [motion, setMotionState] = useState(true);
-  const [consoleLines, setConsoleLines] = useState<string[]>([]);
+  const [consoleEntries, setConsoleEntries] = useState<ConsoleEntry[]>([]);
   const [lastWitty, setLastWitty] = useState<number | null>(null);
   const player = useStoryPlayer(chapterIndex, motion);
   const { spawn } = useWindows();
   const consoleRef = useRef<HTMLDivElement>(null);
+  // While a command runs, its printed lines collect here instead of
+  // becoming standalone entries.
+  const printBuffer = useRef<string[] | null>(null);
 
   useEffect(() => {
-    if (consoleLines.length > 0)
+    if (consoleEntries.length > 0)
       consoleRef.current?.scrollIntoView({ block: "end" });
-  }, [consoleLines]);
+  }, [consoleEntries]);
 
   // Boot: apply persisted settings (theme was already set pre-paint by the layout script).
   useEffect(() => {
@@ -47,10 +53,22 @@ export default function MainTerminal() {
 
   function goToChapter(i: number) {
     setChapterIndex(Math.min(Math.max(i, 0), chapters.length - 1));
-    setConsoleLines([]);
+    setConsoleEntries([]);
   }
 
-  const print = (lines: string[]) => setConsoleLines((prev) => [...prev, ...lines]);
+  function print(lines: string[]) {
+    if (printBuffer.current) printBuffer.current.push(...lines);
+    else setConsoleEntries((prev) => [...prev, { input: "", lines }]);
+  }
+
+  /** Run something that may print, and group its output under the echoed input. */
+  function execute(input: string, run: () => void) {
+    printBuffer.current = [];
+    run();
+    const lines = printBuffer.current;
+    printBuffer.current = null;
+    setConsoleEntries((prev) => [...prev, { input, lines }]);
+  }
 
   const ctx: CommandContext = useMemo(
     () => ({
@@ -61,8 +79,15 @@ export default function MainTerminal() {
         const next = t === "toggle" ? (root.dataset.theme === "dark" ? "light" : "dark") : t;
         root.dataset.theme = next;
         saveTheme(next as "dark" | "light");
+        print([`Theme: ${next}`]);
       },
-      setMotion: (v) => setMotion((m) => (v === "toggle" ? !m : v)),
+      setMotion: (v) =>
+        setMotionState((m) => {
+          const next = v === "toggle" ? !m : v;
+          saveMotion(next);
+          print([`Typing animations: ${next ? "on" : "off"}`]);
+          return next;
+        }),
       reset: () => {
         document.documentElement.dataset.theme = "dark";
         saveTheme("dark");
@@ -77,10 +102,10 @@ export default function MainTerminal() {
 
   const commands = useMemo(() => makeCommands(ctx), [ctx]);
 
-  function handleFreeText() {
-    const { index, text } = pickResponse(wittyPool, lastWitty);
-    setLastWitty(index);
-    print([text]);
+  function handleFreeText(text: string) {
+    const picked = pickResponse(wittyPool, lastWitty);
+    setLastWitty(picked.index);
+    execute(text, () => print([picked.text]));
   }
 
   const modeToggle = (
@@ -91,6 +116,37 @@ export default function MainTerminal() {
       </button>
     </div>
   );
+
+  const consoleFooter =
+    consoleEntries.length > 0 ? (
+      <div className={styles.console} ref={consoleRef}>
+        {consoleEntries.map((entry, i) => (
+          <div key={i} className={styles.consoleEntry}>
+            {entry.input && (
+              <p className={styles.consoleInput}>
+                <span className={styles.consoleMarker}>&gt;</span>{" "}
+                {entry.input.startsWith("/") ? (
+                  <span className={styles.consoleCmd}>{entry.input}</span>
+                ) : (
+                  <span className={styles.consoleFreeText}>{entry.input}</span>
+                )}
+              </p>
+            )}
+            {entry.lines.map((line, j) => (
+              <p key={j} className={styles.consoleOutLine}>
+                {j === 0 && entry.input ? (
+                  <>
+                    <span className={styles.consoleElbow}>└</span> {line}
+                  </>
+                ) : (
+                  <span className={styles.consoleOutCont}>{line}</span>
+                )}
+              </p>
+            ))}
+          </div>
+        ))}
+      </div>
+    ) : undefined;
 
   return (
     <TerminalWindow
@@ -128,24 +184,16 @@ export default function MainTerminal() {
             player={player}
             onNextChapter={() => goToChapter(chapterIndex + 1)}
             onReopen={spawn}
-            footer={
-              consoleLines.length > 0 ? (
-                <div className={styles.consoleLines} ref={consoleRef}>
-                  {consoleLines.map((l, i) => (
-                    <p key={i}>{l}</p>
-                  ))}
-                </div>
-              ) : undefined
-            }
+            footer={consoleFooter}
           />
         </div>
 
         <div className={styles.commandArea}>
           <CommandBar
             commands={commands}
-            onCommand={(c: Command) => c.run(ctx)}
+            onCommand={(c: Command) => execute(`/${c.name}`, () => c.run(ctx))}
             onFreeText={handleFreeText}
-            onUnknown={(name) => print([unknownCommand(name)])}
+            onUnknown={(name) => execute(`/${name}`, () => print([unknownCommand(name)]))}
           />
         </div>
 

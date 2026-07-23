@@ -97,10 +97,30 @@
   border-radius: 0 4px 4px 0;
 }
 
-.consoleLines {
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--border);
+/* Command console, styled like Claude Code's transcript:
+   > /command   (chip)
+     └ output */
+.console {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.consoleEntry { display: flex; flex-direction: column; gap: 2px; }
+.consoleInput { line-height: 20px; }
+.consoleMarker { color: var(--hint); }
+.consoleCmd {
+  background: var(--border);
+  color: var(--text);
+  font-weight: 600;
+  padding: 1px 6px;
+}
+.consoleFreeText { color: var(--text-dim); }
+.consoleElbow { color: var(--hint); }
+.consoleOutLine {
   color: var(--text-dim);
   white-space: pre-wrap;
+  padding-left: 14px;
+  line-height: 20px;
 }
+.consoleOutCont { padding-left: 2ch; display: inline-block; }
