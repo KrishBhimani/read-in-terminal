@@ -165,6 +165,8 @@ export default function StoryView({ player, onNextChapter, onReopen, footer }: P
         <Committed key={i} e={e} result={state.choiceResults[i]} onReopen={onReopen} />
       ))}
       <InFlight player={player} />
+      {footer}
+      {/* Always the last thing in the transcript, so command output never buries it. */}
       {state.status === "done" && (
         <button
           className={styles.nextChapter}
@@ -176,7 +178,6 @@ export default function StoryView({ player, onNextChapter, onReopen, footer }: P
           Next chapter →
         </button>
       )}
-      {footer}
     </div>
   );
 }

@@ -31,9 +31,12 @@ export default function MainTerminal() {
   // becoming standalone entries.
   const printBuffer = useRef<string[] | null>(null);
 
+  // On new command output, scroll the story area fully to the bottom —
+  // not just to the console block, which would leave anything below it
+  // (like the next-chapter link) hidden under the fold.
   useEffect(() => {
-    if (consoleEntries.length > 0)
-      consoleRef.current?.scrollIntoView({ block: "end" });
+    const scroller = consoleRef.current?.parentElement;
+    if (scroller) scroller.scrollTop = scroller.scrollHeight;
   }, [consoleEntries]);
 
   // Boot: apply persisted settings (theme was already set pre-paint by the layout script).
