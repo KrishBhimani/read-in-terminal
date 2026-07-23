@@ -3,12 +3,21 @@
 import { useState } from "react";
 import TerminalWindow from "./TerminalWindow";
 import PixelSprite from "./PixelSprite";
+import StoryView from "./StoryView";
+import { useWindows } from "./Desktop";
+import { useStoryPlayer } from "@/hooks/useStoryPlayer";
 import { identity } from "@/content/identity";
 import { chapters } from "@/content/chapters";
 import styles from "./MainTerminal.module.css";
 
 export default function MainTerminal() {
   const [chapterIndex, setChapterIndex] = useState(0);
+  const [motion] = useState(true); // real setting in Task 13
+  const player = useStoryPlayer(chapterIndex, motion);
+  const { spawn } = useWindows();
+
+  const nextChapter = () =>
+    setChapterIndex((i) => Math.min(i + 1, chapters.length - 1));
 
   const modeToggle = (
     <div className={styles.modeToggle}>
@@ -45,8 +54,7 @@ export default function MainTerminal() {
         </div>
 
         <div className={styles.storyArea}>
-          {/* Replaced by <StoryView> in Task 10 */}
-          <p style={{ color: "var(--hint)" }}>story loading…</p>
+          <StoryView player={player} onNextChapter={nextChapter} onReopen={spawn} />
         </div>
 
         <div className={styles.commandArea}>

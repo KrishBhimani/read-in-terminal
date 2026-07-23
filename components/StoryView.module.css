@@ -1,0 +1,23 @@
+.story { display: flex; flex-direction: column; gap: 14px; cursor: default; }
+
+.quoteHead { display: flex; gap: 8px; align-items: baseline; }
+.bullet { color: var(--text); }
+.speaker { color: var(--handle); font-weight: 700; }
+.role { color: var(--accent); }
+.para { padding-left: 22px; color: var(--text); white-space: pre-wrap; }
+.narration { color: var(--text-dim); }
+
+.divider { border: none; border-top: 1px solid var(--handle); opacity: 0.5; margin: 10px 0; }
+
+.openLine { display: flex; gap: 8px; align-items: baseline; }
+.openDot { color: var(--green); }
+.openLink { color: var(--handle); text-decoration: underline; }
+
+.choice { margin-top: 6px; }
+.choicePrompt { color: var(--text); font-weight: 700; }
+.option { display: flex; gap: 8px; color: var(--handle); padding-left: 6px; cursor: pointer; }
+.optionInactive { color: var(--text-dim); }
+.marker { width: 14px; color: var(--handle); }
+.choiceHint { color: var(--hint); font-size: 13px; margin-top: 4px; }
+
+.nextChapter { color: var(--handle); text-decoration: underline; margin-top: 8px; align-self: flex-start; }
