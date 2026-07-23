@@ -53,3 +53,11 @@
   border-radius: 3px;
 }
 .modeInactive { color: var(--hint); padding: 2px 4px; }
+
+.consoleLines {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  color: var(--text-dim);
+  white-space: pre-wrap;
+}
