@@ -1,0 +1,44 @@
+.imageBody { padding: 14px; }
+.imageBody img {
+  display: block;
+  max-width: 100%;
+  max-height: min(70vh, 560px);
+  border-radius: 4px;
+}
+.imageError { color: var(--red); padding: 10px; }
+
+/* Slack mock is intentionally light-theme, like the original */
+.slackBody {
+  background: #ffffff;
+  color: #1d1c1d;
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 16px;
+  display: flex;
+  gap: 10px;
+}
+.slackAvatar { width: 38px; height: 38px; border-radius: 4px; flex-shrink: 0; }
+.slackAuthor { font-weight: 900; }
+.slackTime { color: #616061; font-size: 12px; margin-left: 6px; }
+.slackBody p { margin: 2px 0; }
+.slackBody ul, .slackBody ol { margin: 2px 0 2px 22px; }
+.slackLink { color: #1264a3; }
+.slackVideo {
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  height: 160px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #616061;
+}
+.reactions { display: flex; gap: 6px; margin-top: 8px; }
+.reaction {
+  background: #eff2f5;
+  border-radius: 12px;
+  padding: 1px 8px;
+  font-size: 12px;
+}

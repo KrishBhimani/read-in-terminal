@@ -4,15 +4,17 @@ import { createContext, useContext, useReducer } from "react";
 import { windowsReducer, initialWindowsState } from "@/lib/windowsReducer";
 import type { WindowSpec } from "@/lib/story";
 import TerminalWindow from "./TerminalWindow";
+import ImageWindow from "./windows/ImageWindow";
+import SlackWindow from "./windows/SlackWindow";
 import styles from "./Desktop.module.css";
 
 type WindowsApi = { spawn: (spec: WindowSpec) => void };
 const WindowsContext = createContext<WindowsApi>({ spawn: () => {} });
 export const useWindows = () => useContext(WindowsContext);
 
-/** Renders a child window's content. Stub until Task 11 replaces it. */
 function WindowContent({ spec }: { spec: WindowSpec }) {
-  return <div className={styles.stubBody}>[{spec.kind}] {spec.title}</div>;
+  if (spec.kind === "image") return <ImageWindow spec={spec} />;
+  return <SlackWindow spec={spec} />;
 }
 
 export default function Desktop({ children }: { children: React.ReactNode }) {
