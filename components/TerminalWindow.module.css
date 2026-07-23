@@ -46,6 +46,6 @@
 }
 .wiggling { animation: wiggle 0.15s 2; }
 
-.title { color: var(--text-dim); font-size: 13px; margin-left: 6px; }
+.title { color: var(--text-dim); font-size: 0.87em; margin-left: 6px; }
 .headerRight { margin-left: auto; display: flex; gap: 10px; }
 .body { flex: 1; min-height: 0; display: flex; flex-direction: column; }

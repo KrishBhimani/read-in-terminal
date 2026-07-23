@@ -30,6 +30,6 @@
 .option { display: flex; gap: 8px; color: var(--handle); padding-left: 6px; cursor: pointer; }
 .optionInactive { color: var(--text-dim); }
 .marker { width: 14px; color: var(--handle); }
-.choiceHint { color: var(--hint); font-size: 13px; margin-top: 4px; }
+.choiceHint { color: var(--hint); font-size: 0.87em; margin-top: 4px; }
 
 .nextChapter { color: var(--handle); text-decoration: underline; margin-top: 8px; align-self: flex-start; }

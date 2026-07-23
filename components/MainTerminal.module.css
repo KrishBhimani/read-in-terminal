@@ -13,8 +13,8 @@
   padding: 22px 28px 18px;
 }
 .name { font-weight: 700; }
-.sub { color: var(--handle); font-size: 14px; }
-.years { color: var(--hint); font-size: 14px; }
+.sub { color: var(--handle); font-size: 0.93em; }
+.years { color: var(--hint); font-size: 0.93em; }
 
 .tabs {
   display: flex;
@@ -50,10 +50,10 @@
   border-top: 1px solid var(--border);
   padding: 12px 28px;
   color: var(--hint);
-  font-size: 14px;
+  font-size: 0.93em;
 }
 
-.modeToggle { display: flex; gap: 8px; font-size: 13px; }
+.modeToggle { display: flex; gap: 8px; font-size: 0.87em; }
 .modeActive {
   background: var(--sel-bg);
   color: var(--sel-fg);

@@ -44,7 +44,9 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 15px;
+  /* Proportional type: the reference's font is ~0.94% of viewport width,
+     so the page keeps identical proportions at any zoom/DPI scale. */
+  font-size: clamp(12px, 0.94vw, 19px);
   line-height: 1.7;
 }
 
