@@ -11,6 +11,7 @@ type Props = {
   player: StoryPlayerApi;
   onNextChapter: () => void;
   onReopen: (spec: WindowSpec) => void;
+  footer?: React.ReactNode;
 };
 
 function Committed({ e, result, onReopen }: {
@@ -119,7 +120,7 @@ function InFlight({ player }: { player: StoryPlayerApi }) {
   return null;
 }
 
-export default function StoryView({ player, onNextChapter, onReopen }: Props) {
+export default function StoryView({ player, onNextChapter, onReopen, footer }: Props) {
   const { state } = player;
   const scrollRef = useRef<HTMLDivElement>(null);
   const stickToBottom = useRef(true);
@@ -156,7 +157,6 @@ export default function StoryView({ player, onNextChapter, onReopen }: Props) {
       ref={scrollRef}
       onScroll={handleScroll}
       className={styles.story}
-      style={{ outline: "none", overflowY: "auto", height: "100%" }}
       tabIndex={0}
       onKeyDown={handleKey}
       onClick={() => state.status !== "choice" && player.fastForward()}
@@ -176,6 +176,7 @@ export default function StoryView({ player, onNextChapter, onReopen }: Props) {
           Next chapter →
         </button>
       )}
+      {footer}
     </div>
   );
 }

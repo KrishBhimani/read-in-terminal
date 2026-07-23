@@ -1,4 +1,10 @@
-.main { display: flex; flex-direction: column; width: min(1180px, 100%); }
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: min(1160px, 100%);
+}
 
 .identity {
   display: flex;
@@ -26,10 +32,12 @@
 .tabActive { background: var(--sel-bg); color: var(--sel-fg); border-radius: 3px; }
 
 .storyArea {
-  height: 520px;
-  overflow-y: auto;
-  padding: 18px 28px;
-  scrollbar-width: thin;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 28px 18px 28px;
+  overflow: hidden;
 }
 
 .commandArea { border-top: 1px solid var(--border); padding: 14px 28px; }

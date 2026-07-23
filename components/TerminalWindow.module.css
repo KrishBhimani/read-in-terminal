@@ -1,12 +1,13 @@
 .window {
   background: var(--frame);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   max-width: calc(100vw - 24px);
+  max-height: 100%;
 }
 
 .floating { position: absolute; }

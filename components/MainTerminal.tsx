@@ -122,14 +122,16 @@ export default function MainTerminal() {
             player={player}
             onNextChapter={() => goToChapter(chapterIndex + 1)}
             onReopen={spawn}
+            footer={
+              consoleLines.length > 0 ? (
+                <div className={styles.consoleLines} ref={consoleRef}>
+                  {consoleLines.map((l, i) => (
+                    <p key={i}>{l}</p>
+                  ))}
+                </div>
+              ) : undefined
+            }
           />
-          {consoleLines.length > 0 && (
-            <div className={styles.consoleLines} ref={consoleRef}>
-              {consoleLines.map((l, i) => (
-                <p key={i}>{l}</p>
-              ))}
-            </div>
-          )}
         </div>
 
         <div className={styles.commandArea}>

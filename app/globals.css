@@ -1,19 +1,21 @@
 :root,
 :root[data-theme="dark"] {
-  --bg: #0e0e10;
-  --frame: #1a1a1c;
-  --frame-header: #232326;
-  --border: #2e2e33;
-  --text: #e8e6e3;
-  --text-dim: #b8b6b2;
+  --bg: #101012;
+  --frame: #1d1d20;
+  --frame-header: #27272b;
+  --border: #2c2c31;
+  --text: #e3e1dc;
+  --text-dim: #b3b1ac;
   --accent: #d97757;
   --handle: #a5a2f0;
-  --hint: #7a7a80;
+  --hint: #85858c;
   --sel-bg: #a5a2f0;
-  --sel-fg: #17171a;
+  --sel-fg: #1a1a1e;
   --green: #4cb782;
   --red: #f45b5b;
   --yellow: #f2b544;
+  --scrollbar: #4a4a52;
+  --scrollbar-hover: #5c5c66;
 }
 
 :root[data-theme="light"] {
@@ -31,17 +33,37 @@
   --green: #2f9e64;
   --red: #e04848;
   --yellow: #d99a2b;
+  --scrollbar: #c2bfb9;
+  --scrollbar-hover: #aeaba4;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
+  height: 100%;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.7;
 }
+
+/* The page itself never scrolls — only the story area inside the terminal does. */
+body { overflow: hidden; }
+
+/* Claude-style scrollbars: thin, rounded, transparent track. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+*::-webkit-scrollbar-corner { background: transparent; }
 
 a { color: var(--handle); }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }

@@ -1,4 +1,13 @@
-.story { display: flex; flex-direction: column; gap: 14px; cursor: default; }
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: default;
+  overflow-y: auto;
+  height: 100%;
+  outline: none;
+  padding-right: 10px; /* breathing room between text and scrollbar */
+}
 
 .quoteHead { display: flex; gap: 8px; align-items: baseline; }
 .bullet { color: var(--text); }
