@@ -13,11 +13,12 @@ import { makeCommands } from "@/content/commandDefs";
 import type { Command, CommandContext } from "@/lib/commands";
 import { pickResponse } from "@/lib/witty";
 import { wittyPool, articleRefusal, closeMainRefusal, unknownCommand } from "@/content/responses";
+import { loadSettings, saveTheme, saveMotion } from "@/lib/settings";
 import styles from "./MainTerminal.module.css";
 
 export default function MainTerminal() {
   const [chapterIndex, setChapterIndex] = useState(0);
-  const [motion, setMotion] = useState(true);
+  const [motion, setMotionState] = useState(true);
   const [consoleLines, setConsoleLines] = useState<string[]>([]);
   const [lastWitty, setLastWitty] = useState<number | null>(null);
   const player = useStoryPlayer(chapterIndex, motion);
@@ -28,6 +29,21 @@ export default function MainTerminal() {
     if (consoleLines.length > 0)
       consoleRef.current?.scrollIntoView({ block: "end" });
   }, [consoleLines]);
+
+  // Boot: apply persisted settings (theme was already set pre-paint by the layout script).
+  useEffect(() => {
+    const s = loadSettings();
+    setMotionState(s.motion);
+    document.documentElement.dataset.theme = s.theme;
+  }, []);
+
+  function setMotion(v: boolean | ((m: boolean) => boolean)) {
+    setMotionState((m) => {
+      const next = typeof v === "function" ? v(m) : v;
+      saveMotion(next);
+      return next;
+    });
+  }
 
   function goToChapter(i: number) {
     setChapterIndex(Math.min(Math.max(i, 0), chapters.length - 1));
@@ -43,11 +59,13 @@ export default function MainTerminal() {
       setTheme: (t) => {
         const root = document.documentElement;
         const next = t === "toggle" ? (root.dataset.theme === "dark" ? "light" : "dark") : t;
-        root.dataset.theme = next; // persisted in Task 13
+        root.dataset.theme = next;
+        saveTheme(next as "dark" | "light");
       },
       setMotion: (v) => setMotion((m) => (v === "toggle" ? !m : v)),
       reset: () => {
         document.documentElement.dataset.theme = "dark";
+        saveTheme("dark");
         setMotion(true);
         goToChapter(0);
         print(["Terminal reset to defaults."]);
