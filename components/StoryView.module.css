@@ -1,19 +1,22 @@
 .story {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   cursor: default;
   overflow-y: auto;
   height: 100%;
   outline: none;
-  padding-right: 10px; /* breathing room between text and scrollbar */
+  /* The original hides the story scrollbar entirely — scrolling still works. */
+  scrollbar-width: none;
 }
+.story::-webkit-scrollbar { display: none; }
 
 .quoteHead { display: flex; gap: 8px; align-items: baseline; }
 .bullet { color: var(--text); }
 .speaker { color: var(--handle); font-weight: 700; }
 .role { color: var(--accent); }
-.para { padding-left: 22px; color: var(--text); white-space: pre-wrap; }
+.para { padding-left: 22px; color: var(--text); white-space: pre-wrap; margin: 2px 0 10px; }
+.para:last-child { margin-bottom: 0; }
 .narration { color: var(--text-dim); }
 
 .divider { border: none; border-top: 1px solid var(--handle); opacity: 0.5; margin: 10px 0; }

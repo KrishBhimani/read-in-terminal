@@ -93,7 +93,11 @@ export default function MainTerminal() {
   );
 
   return (
-    <TerminalWindow headerRight={modeToggle} onRedClick={() => print([closeMainRefusal])}>
+    <TerminalWindow
+      headerRight={modeToggle}
+      onRedClick={() => print([closeMainRefusal])}
+      width="min(960px, calc(100vw - 48px))"
+    >
       <div className={styles.main}>
         <div className={styles.identity}>
           <PixelSprite />
