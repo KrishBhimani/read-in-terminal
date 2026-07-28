@@ -1,8 +1,8 @@
 {
-  "name": "terminal-portfolio",
+  "name": "read-in-terminal",
   "version": "0.1.0",
   "private": true,
-  "description": "A portfolio website that reads like a terminal — a recreation of the 'Making of Claude Code' terminal experience as a personal portfolio template.",
+  "description": "Tell any story as a Claude Code-style terminal — a recreation of the 'Making of Claude Code' reading experience.",
   "license": "MIT",
   "author": "Krish Bhimani",
   "scripts": {

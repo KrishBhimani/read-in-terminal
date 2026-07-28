@@ -1,9 +1,9 @@
-# Terminal Portfolio
+# read-in-terminal
 
-A portfolio website that reads like a terminal. Your story streams in word-by-word inside a macOS-style terminal window — with chapter tabs, Claude Code-style spinners, interactive "want to see this photo?" prompts that spawn draggable popup windows, a working slash-command bar, and witty replies when visitors try to chat with it.
+Tell any story as a Claude Code-style terminal. Your narrative streams in word-by-word inside a macOS-style terminal window — with chapter tabs, Claude Code-style spinners, interactive "want to see this photo?" prompts that spawn draggable popup windows, a working slash-command bar, and witty replies when visitors try to chat with it.
 
 A loving recreation of the "Read in Terminal" mode from Anthropic's
-[The Making of Claude Code](https://www.anthropic.com/features/making-of-claude-code), repurposed as a personal portfolio template.
+[The Making of Claude Code](https://www.anthropic.com/features/making-of-claude-code). Use it as a portfolio, a project retrospective, a team story, a changelog — anything worth telling as a story.
 
 ## Features
 
