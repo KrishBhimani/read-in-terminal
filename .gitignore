@@ -4,5 +4,5 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
-# Local design docs — not part of the repo
-docs/superpowers/
+# Local working docs — not part of the repo
+docs/
