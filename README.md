@@ -1,5 +1,7 @@
 # read-in-terminal
 
+![Demo — streaming story, photo prompt, draggable windows, slash commands](.github/assets/demo.gif)
+
 Tell any story as a Claude Code-style terminal. Your narrative streams in word-by-word inside a macOS-style terminal window — with chapter tabs, Claude Code-style spinners, interactive "want to see this photo?" prompts that spawn draggable popup windows, a working slash-command bar, and witty replies when visitors try to chat with it.
 
 A loving recreation of the "Read in Terminal" mode from Anthropic's
